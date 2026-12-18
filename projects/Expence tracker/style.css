@@ -5,7 +5,7 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: Bitcount Grid Double ;
     background: #f1f5f9;
     padding: 40px 20px;
 }
@@ -77,4 +77,8 @@ li {
 .delete-btn {
     background: #dc2626;
     padding: 7px 10px;
+}
+
+#expence-name {
+    font-family: 'Courier New', Courier, monospace;
 }

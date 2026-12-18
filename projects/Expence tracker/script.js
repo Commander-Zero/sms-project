@@ -1,11 +1,10 @@
-let expenses = [];
+let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
 
 const form = document.getElementById("expense-form");
 const nameInput = document.getElementById("expense-name");
 const amountInput = document.getElementById("expense-amount");
 const expenseList = document.getElementById("expense-list");
 const totalDisplay = document.getElementById("total");
-
 
 form.addEventListener("submit", function(event) {
 
@@ -26,11 +25,12 @@ form.addEventListener("submit", function(event) {
 
     expenses.push(expense);
 
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+
     renderExpenses();
 
     form.reset();
 });
-
 
 function renderExpenses() {
 
@@ -70,7 +70,6 @@ function renderExpenses() {
     totalDisplay.textContent = `Rs. ${total.toFixed(2)}`;
 }
 
-
 function deleteExpense(id) {
 
     expenses = expenses.filter(function(expense) {
@@ -79,5 +78,9 @@ function deleteExpense(id) {
 
     });
 
+    localStorage.setItem("expenses", JSON.stringify(expenses));
+
     renderExpenses();
 }
+
+renderExpenses();

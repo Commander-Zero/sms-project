@@ -1,7 +1,6 @@
 const studentForm = document.getElementById("js-form");
 const studentList = document.getElementById("student-list");
 
-// Select all input elements
 const studentName = document.getElementById("student-name");
 const studentId = document.getElementById("student-id");
 const studentAge = document.getElementById("student-age");
@@ -13,7 +12,6 @@ function submitListener() {
     studentForm.addEventListener("submit", (event) => {
         event.preventDefault();
 
-        // Create student object
         const student = {
             name: studentName.value.trim(),
             id: studentId.value.trim(),

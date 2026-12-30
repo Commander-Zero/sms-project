@@ -5,78 +5,164 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Student Management System</title>
     <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
 </head>
-<body>
 
+<body>
     <main class="container">
-        <h1>Student Management System</h1>
+
+        <header class="page-header">
+            <h1>Student Management System</h1>
+            <p class="subtitle">Register and manage student records</p>
+        </header>
 
         <section class="form-section">
-            <h2>Add Student</h2>
+            <h2>Student Registration</h2>
 
             <form id="js-form">
 
-                <label for="student-name">Full Name</label>
-                <input type="text" id="student-name" required
-                    placeholder="Enter full name">
+                <div class="form-group">
+                    <label for="student-name">Student Full Name</label>
+                    <input
+                        type="text"
+                        id="student-name"
+                        placeholder="First name and last name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
 
-                <label for="student-id">Student ID</label>
-                <input type="text" id="student-id" required
-                    placeholder="Enter student ID">
+                <div class="form-group">
+                    <label for="student-id">Student ID</label>
+                    <input
+                        type="text"
+                        id="student-id"
+                        placeholder="SB-1234"
+                        maxlength="7"
+                        required
+                    >
+                    <small>Format: SB- followed by 4 digits</small>
+                </div>
 
-                <label for="student-age">Age</label>
-                <input type="number" id="student-age" min="1" max="100"
-                    required placeholder="Enter age">
+                <div class="form-group">
+                    <label for="student-age">Age</label>
+                    <input
+                        type="number"
+                        id="student-age"
+                        min="13"
+                        max="18"
+                        step="1"
+                        placeholder="Enter age"
+                        required
+                    >
+                    <small id="age-hint">Select a class to see its permitted age range.</small>
+                </div>
 
-                <label for="student-class">Class</label>
-                <select id="student-class" required>
-                    <option value="">Select class</option>
-                    <option value="9th">9th</option>
-                    <option value="10th">10th</option>
-                    <option value="11th">11th</option>
-                    <option value="12th">12th</option>
-                </select>
+                <div class="form-group">
+                    <label for="student-class">Class</label>
+                    <select id="student-class" required>
+                        <option value="">Select class</option>
+                        <option value="9th">9th</option>
+                        <option value="10th">10th</option>
+                        <option value="11th">11th</option>
+                        <option value="12th">12th</option>
+                    </select>
+                </div>
 
-                <label for="parent-name">Parent Name</label>
-                <input type="text" id="parent-name" required
-                    placeholder="Enter parent name">
+                <div class="form-group">
+                    <label for="parent-name">Parent Full Name</label>
+                    <input
+                        type="text"
+                        id="parent-name"
+                        placeholder="Parent's first and last name"
+                        autocomplete="name"
+                        required
+                    >
+                </div>
 
-                <label for="contact-number">Contact Number</label>
-                <input type="tel" id="contact-number" required
-                    placeholder="Enter contact number">
+                <div class="form-group">
+                    <label for="contact-number">Contact Number</label>
+                    <input
+                        type="text"
+                        id="contact-number"
+                        inputmode="numeric"
+                        maxlength="11"
+                        placeholder="03XXXXXXXXX"
+                        autocomplete="tel"
+                        required
+                    >
+                    <small>Exactly 11 digits. Numbers only.</small>
+                </div>
 
-                <div class="form-buttons">
+                <div class="form-actions">
                     <button type="submit" id="submit-btn">Add Student</button>
-                    <button type="button" id="cancel-btn" hidden>Cancel Edit</button>
+                    <button type="button" id="cancel-btn" hidden>
+                        Cancel Editing
+                    </button>
                 </div>
 
             </form>
         </section>
 
-        <section class="records-section">
-            <h2>Student Records</h2>
+        <section class="table-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Registered Students</h2>
+                    <p class="section-description">
+                        View, search and manage student records.
+                    </p>
+                </div>
+            </div>
+
+            <div class="table-controls">
+
+                <div class="search-group">
+                    <label for="search-input">Search Students</label>
+                    <input
+                        type="search"
+                        id="search-input"
+                        placeholder="Search by name, ID, parent or contact..."
+                    >
+                </div>
+
+                <div class="filter-group">
+                    <label for="class-filter">Filter by Class</label>
+                    <select id="class-filter">
+                        <option value="all">All Classes</option>
+                        <option value="9th">9th</option>
+                        <option value="10th">10th</option>
+                        <option value="11th">11th</option>
+                        <option value="12th">12th</option>
+                    </select>
+                </div>
+
+            </div>
 
             <div class="table-wrapper">
                 <table>
+
                     <thead>
                         <tr>
                             <th>Name</th>
-                            <th>ID</th>
+                            <th>Student ID</th>
                             <th>Age</th>
                             <th>Class</th>
-                            <th>Parent</th>
+                            <th>Parent Name</th>
                             <th>Contact</th>
-                            <th>Actions</th>
+                            <th>Action</th>
                         </tr>
                     </thead>
 
                     <tbody id="student-list">
+                        <!-- Student records will appear here -->
                     </tbody>
+
                 </table>
             </div>
-        </section>
-    </main>
 
-    <script src="app.js"></script>
+        </section>
+
+    </main>
 </body>
 </html>
